@@ -847,7 +847,19 @@ body{
 <div class="load-logo">WORLD WAR 2026</div>
 <div class="load-sub" id="lstep" style="color:var(--muted);margin:12px 0 8px;font-size:.85rem">در حال بارگذاری موتور استراتژیک...</div>
 <div id="load-map-wrap" style="width:min(320px,86vw);aspect-ratio:2/1;margin:14px auto 10px;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.25);position:relative;background:#0a1628">
-  <div id="load-map" style="position:absolute;inset:0;background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/World_map_-_low_resolution.svg/640px-World_map_-_low_resolution.svg.png') center/cover no-repeat;opacity:0;filter:saturate(1.2) brightness(.9);transition:opacity .35s"></div>
+  <svg id="load-map" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid meet" aria-label="World map preview" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:saturate(1.2) brightness(.9);transition:opacity .35s">
+    <defs><linearGradient id="worldLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+    <g fill="url(#worldLand)" stroke="#bae6fd" stroke-width="2" stroke-linejoin="round" opacity=".92">
+      <path d="M45 75 78 47 122 42 150 58 180 55 203 77 191 99 167 105 156 128 135 137 126 165 103 170 88 151 67 145 55 119 35 108Z"/>
+      <path d="M160 177 185 183 204 205 198 237 184 266 170 292 156 271 151 240 139 218 145 194Z"/>
+      <path d="M265 70 287 54 318 58 333 72 355 68 377 79 399 76 420 89 450 85 470 101 498 105 526 126 520 145 493 151 478 169 453 164 435 180 414 173 401 152 382 151 367 169 345 160 326 171 309 154 287 153 276 132 253 123 246 100Z"/>
+      <path d="M300 166 328 171 348 191 351 220 336 249 321 278 304 269 294 240 282 217 284 190Z"/>
+      <path d="M493 218 525 207 556 219 573 241 557 260 526 263 505 249Z"/>
+      <path d="M548 160 565 151 580 162 576 180 558 183Z"/>
+      <path d="M232 45 248 38 259 48 252 61 237 60Z"/>
+    </g>
+    <g fill="none" stroke="#7dd3fc" stroke-width="1" opacity=".45"><path d="M20 160H620M320 20V300"/></g>
+  </svg>
   <div id="load-map-fog" style="position:absolute;inset:0;background:linear-gradient(90deg,#05080f 0%,#05080f 100%);transition:background .2s"></div>
   <div style="position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:.68rem;color:#7dd3fc;z-index:2" id="load-map-label">نقشه جهان در حال آشکار شدن...</div>
 </div>
@@ -3232,6 +3244,9 @@ function clearWorldBorders(){
   S._borderLayer=null;
 }
 function paintWorldBorders(){
+  // Keep the heavy external GeoJSON border overlay disabled for performance.
+  // The interactive Leaflet world map and its tile layer remain enabled.
+  return;
   if(!leafletMap || typeof L==="undefined") return;
   clearWorldBorders();
   loadCountryGeoJSON(function(geo){
