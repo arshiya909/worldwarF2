@@ -4407,7 +4407,7 @@ function initFirebase(){
   }
   try{
     if(!firebase.apps.length){ firebase.initializeApp(cfg); }
-    try{ if(firebase.database && firebase.database.INTERNAL && firebase.database.INTERNAL.forceLongPolling){ firebase.database.INTERNAL.forceLongPolling(); } }catch(e){}
+    // Use Firebase's default realtime transport; forced long-polling can add mobile latency.
     fbDb=firebase.database();
     fbReady=true;
     if(st) st.textContent="⏳ اتصال به Firebase...";
@@ -7209,8 +7209,9 @@ document.addEventListener("click",function(e){
 forceUnlockUI();
 setInterval(forceUnlockUI, 12000);
 try{ if(!safeGet("ww_fb_cfg")) safeSet("ww_fb_cfg", JSON.stringify(DEFAULT_FB_CONFIG)); }catch(e){}
-try{ initFirebase(); }catch(e){}
+// Start the interface before contacting Firebase; network setup must not delay the game UI.
 runLoad();
+window.addEventListener("load", function(){ setTimeout(function(){ try{ initFirebase(); }catch(e){ console.warn("Firebase init",e); } }, 0); }, {once:true});
 rStart();
 try{ if(S.started) startBorderWatch(); }catch(e){}
 // kill loading overlay hard
