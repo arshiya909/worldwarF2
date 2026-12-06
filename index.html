@@ -3228,27 +3228,12 @@ function clearWorldBorders(){
   S._borderLayer=null;
 }
 function paintWorldBorders(){
+  return; // disabled for performance
   if(!leafletMap || typeof L==="undefined") return;
   clearWorldBorders();
   loadCountryGeoJSON(function(geo){
-    if(!leafletMap) return;
+    if(!geo || !leafletMap) return;
     try{
-      if(!geo){
-        // Offline fallback: draw the built-in country outlines instead of leaving the map blank.
-        const fallback=[];
-        Object.keys(COUNTRY_POLY).forEach(function(id){
-          const coords=COUNTRY_POLY[id];
-          if(!Array.isArray(coords) || coords.length<3) return;
-          const want=COUNTRY_ISO[S.player]||"";
-          const isPlayer=id===S.player;
-          const style=isPlayer
-            ? {color:"#6ee7b7",weight:2.4,opacity:.95,fillColor:"#34d399",fillOpacity:.10,interactive:false}
-            : {color:"#a5b4fc",weight:1.2,opacity:.65,fillColor:"#6366f1",fillOpacity:.035,interactive:false};
-          fallback.push(L.polygon(coords,style));
-        });
-        if(fallback.length) S._borderLayer=L.featureGroup(fallback).addTo(leafletMap);
-        return;
-      }
       S._borderLayer=L.geoJSON(geo,{
         style:function(feat){
           const n=(feat.properties&&(feat.properties.ADMIN||feat.properties.name||feat.properties.NAME||""))||"";
